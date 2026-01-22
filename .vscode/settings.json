@@ -1,0 +1,7 @@
+{
+    "css.customData": [],
+    "css.lint.unknownAtRules": "ignore",
+    "css.validate": false,
+    "scss.validate": false,
+    "less.validate": false
+}

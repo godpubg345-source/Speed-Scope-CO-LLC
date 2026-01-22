@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Requirements Discovery - SpeedScope Logistics</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            line-height: 1.5;
+            color: #1a1a1a;
+            background: white;
+        }
+        
+        @media print {
+            body { font-size: 10px; }
+            .page-break { page-break-before: always; }
+            .no-print { display: none; }
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #C9A050;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #C9A050 0%, #E5C77B 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #1a1a1a;
+        }
+        
+        .logo-text p {
+            font-size: 10px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .doc-info {
+            text-align: right;
+            font-size: 10px;
+            color: #666;
+        }
+        
+        /* Title */
+        .title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+        
+        .title p {
+            color: #666;
+            font-size: 12px;
+        }
+        
+        /* Sections */
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #C9A050 0%, #B08D40 100%);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px 8px 0 0;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-content {
+            border: 1px solid #e5e5e5;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            padding: 15px;
+            background: #fafafa;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 10px;
+            text-align: left;
+        }
+        
+        th {
+            background: #f0f0f0;
+            font-weight: 600;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        td {
+            background: white;
+        }
+        
+        .input-field {
+            border-bottom: 1px solid #ccc;
+            min-width: 150px;
+            display: inline-block;
+            padding: 2px 5px;
+        }
+        
+        /* Checkboxes */
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .checkbox {
+            width: 14px;
+            height: 14px;
+            border: 1.5px solid #999;
+            border-radius: 3px;
+            display: inline-block;
+        }
+        
+        /* Priority Grid */
+        .priority-table td:nth-child(2) {
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        /* Signature */
+        .signature-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .signature-field {
+            border-bottom: 1px solid #333;
+            height: 40px;
+            margin-top: 5px;
+        }
+        
+        .signature-label {
+            font-size: 10px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            font-size: 9px;
+            color: #999;
+        }
+        
+        .note {
+            background: #fff8e6;
+            border-left: 3px solid #C9A050;
+            padding: 10px 15px;
+            margin: 10px 0;
+            font-size: 10px;
+        }
+        
+        .btn-print {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #C9A050;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(201,160,80,0.4);
+        }
+        
+        .btn-print:hover {
+            background: #B08D40;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">🚚</div>
+                <div class="logo-text">
+                    <h1>SpeedScope Logistics</h1>
+                    <p>Enterprise Solutions</p>
+                </div>
+            </div>
+            <div class="doc-info">
+                <strong>Document:</strong> Client Discovery<br>
+                <strong>Version:</strong> 1.0<br>
+                <strong>Date:</strong> _______________
+            </div>
+        </div>
+        
+        <!-- Title -->
+        <div class="title">
+            <h2>Client Requirements Discovery</h2>
+            <p>Complete this form to help us understand your business needs</p>
+        </div>
+        
+        <!-- Section 1 -->
+        <div class="section">
+            <div class="section-header">📋 SECTION 1: COMPANY INFORMATION</div>
+            <div class="section-content">
+                <table>
+                    <tr><td width="40%">Company Legal Name</td><td><span class="input-field"></span></td></tr>
+                    <tr><td>Trade License Number</td><td><span class="input-field"></span></td></tr>
+                    <tr><td>Year Established</td><td><span class="input-field"></span></td></tr>
+                    <tr><td>Headquarters Location</td><td><span class="input-field"></span></td></tr>
+                    <tr><td>Website URL</td><td><span class="input-field"></span></td></tr>
+                    <tr><td>Primary Contact Person</td><td><span class="input-field"></span></td></tr>
+                    <tr><td>Contact Email</td><td><span class="input-field"></span></td></tr>
+                    <tr><td>Contact Phone</td><td><span class="input-field"></span></td></tr>
+                    <tr><td>Number of Branches</td><td><span class="input-field"></span></td></tr>
+                    <tr><td>Total Employees</td><td><span class="input-field"></span></td></tr>
+                </table>
+                
+                <p style="margin-top: 15px; font-weight: 600;">Primary Services (check all that apply):</p>
+                <div class="checkbox-group" style="margin-top: 10px;">
+                    <div class="checkbox-item"><span class="checkbox"></span> Air Freight</div>
+                    <div class="checkbox-item"><span class="checkbox"></span> Sea Freight (FCL)</div>
+                    <div class="checkbox-item"><span class="checkbox"></span> Sea Freight (LCL)</div>
+                    <div class="checkbox-item"><span class="checkbox"></span> Land Transport</div>
+                    <div class="checkbox-item"><span class="checkbox"></span> Customs Clearance</div>
+                    <div class="checkbox-item"><span class="checkbox"></span> Warehousing</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 2 -->
+        <div class="section">
+            <div class="section-header">💻 SECTION 2: CURRENT SYSTEMS</div>
+            <div class="section-content">
+                <table>
+                    <tr>
+                        <th>System Type</th>
+                        <th>Current Solution</th>
+                        <th>Satisfied?</th>
+                    </tr>
+                    <tr><td>Shipment Tracking</td><td><span class="input-field"></span></td><td><span class="checkbox"></span> Yes <span class="checkbox"></span> No</td></tr>
+                    <tr><td>Accounting</td><td><span class="input-field"></span></td><td><span class="checkbox"></span> Yes <span class="checkbox"></span> No</td></tr>
+                    <tr><td>HR/Payroll</td><td><span class="input-field"></span></td><td><span class="checkbox"></span> Yes <span class="checkbox"></span> No</td></tr>
+                    <tr><td>CRM</td><td><span class="input-field"></span></td><td><span class="checkbox"></span> Yes <span class="checkbox"></span> No</td></tr>
+                    <tr><td>Warehouse</td><td><span class="input-field"></span></td><td><span class="checkbox"></span> Yes <span class="checkbox"></span> No</td></tr>
+                </table>
+                
+                <p style="margin-top: 15px; font-weight: 600;">Main Pain Points / Challenges:</p>
+                <div style="border: 1px solid #ddd; background: white; height: 60px; margin-top: 5px; border-radius: 4px;"></div>
+            </div>
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <!-- Section 3 -->
+        <div class="section">
+            <div class="section-header">⚙️ SECTION 3: MODULE REQUIREMENTS</div>
+            <div class="section-content">
+                <div class="note">Rate each module: <strong>H</strong> = High Priority, <strong>M</strong> = Medium, <strong>L</strong> = Low, <strong>N</strong> = Not Needed</div>
+                
+                <p style="font-weight: 600; margin: 15px 0 10px;">Operations Modules:</p>
+                <table class="priority-table">
+                    <tr><th>Module</th><th width="100">Priority</th><th>Notes</th></tr>
+                    <tr><td>Shipment Booking</td><td>H / M / L / N</td><td></td></tr>
+                    <tr><td>Real-time Tracking</td><td>H / M / L / N</td><td></td></tr>
+                    <tr><td>Document Generation</td><td>H / M / L / N</td><td></td></tr>
+                    <tr><td>Customer Portal</td><td>H / M / L / N</td><td></td></tr>
+                    <tr><td>Fleet Management</td><td>H / M / L / N</td><td></td></tr>
+                    <tr><td>Warehouse/Inventory</td><td>H / M / L / N</td><td></td></tr>
+                </table>
+                
+                <p style="font-weight: 600; margin: 15px 0 10px;">Finance Modules:</p>
+                <table class="priority-table">
+                    <tr><th>Module</th><th width="100">Priority</th><th>Notes</th></tr>
+                    <tr><td>Customer Invoicing</td><td>H / M / L / N</td><td></td></tr>
+                    <tr><td>Accounts Receivable</td><td>H / M / L / N</td><td></td></tr>
+                    <tr><td>Accounts Payable</td><td>H / M / L / N</td><td></td></tr>
+                    <tr><td>Payroll</td><td>H / M / L / N</td><td></td></tr>
+                </table>
+                
+                <p style="font-weight: 600; margin: 15px 0 10px;">HR Modules:</p>
+                <table class="priority-table">
+                    <tr><th>Module</th><th width="100">Priority</th><th>Notes</th></tr>
+                    <tr><td>Employee Management</td><td>H / M / L / N</td><td></td></tr>
+                    <tr><td>Attendance Tracking</td><td>H / M / L / N</td><td></td></tr>
+                    <tr><td>Leave Management</td><td>H / M / L / N</td><td></td></tr>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Section 4 -->
+        <div class="section">
+            <div class="section-header">👥 SECTION 4: USERS & ACCESS</div>
+            <div class="section-content">
+                <table>
+                    <tr><th>Role</th><th>Number of Users</th><th>Modules Needed</th></tr>
+                    <tr><td>Admin</td><td><span class="input-field" style="min-width: 50px;"></span></td><td>All</td></tr>
+                    <tr><td>Operations Staff</td><td><span class="input-field" style="min-width: 50px;"></span></td><td><span class="input-field"></span></td></tr>
+                    <tr><td>Finance Staff</td><td><span class="input-field" style="min-width: 50px;"></span></td><td><span class="input-field"></span></td></tr>
+                    <tr><td>HR Staff</td><td><span class="input-field" style="min-width: 50px;"></span></td><td><span class="input-field"></span></td></tr>
+                    <tr><td>Drivers</td><td><span class="input-field" style="min-width: 50px;"></span></td><td>Mobile App</td></tr>
+                    <tr><td>Customers (Portal)</td><td><span class="input-field" style="min-width: 50px;"></span></td><td>Customer Portal</td></tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <!-- Section 5 -->
+        <div class="section">
+            <div class="section-header">🔗 SECTION 5: INTEGRATIONS</div>
+            <div class="section-content">
+                <table>
+                    <tr><th>Integration</th><th width="150">Required?</th><th>Details</th></tr>
+                    <tr><td>GPS/Fleet Tracking</td><td><span class="checkbox"></span> Yes <span class="checkbox"></span> No</td><td></td></tr>
+                    <tr><td>Payment Gateway</td><td><span class="checkbox"></span> Yes <span class="checkbox"></span> No</td><td></td></tr>
+                    <tr><td>WhatsApp Notifications</td><td><span class="checkbox"></span> Yes <span class="checkbox"></span> No</td><td></td></tr>
+                    <tr><td>Email Integration</td><td><span class="checkbox"></span> Yes <span class="checkbox"></span> No</td><td></td></tr>
+                    <tr><td>Biometric Attendance</td><td><span class="checkbox"></span> Yes <span class="checkbox"></span> No</td><td></td></tr>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Section 6 -->
+        <div class="section">
+            <div class="section-header">🎨 SECTION 6: BRANDING & LANGUAGE</div>
+            <div class="section-content">
+                <table>
+                    <tr><td width="40%">Primary Language</td><td><span class="checkbox"></span> English <span class="checkbox"></span> Arabic <span class="checkbox"></span> Both</td></tr>
+                    <tr><td>Currency</td><td><span class="checkbox"></span> AED <span class="checkbox"></span> USD <span class="checkbox"></span> Multi-currency</td></tr>
+                    <tr><td>Logo Files Attached</td><td><span class="checkbox"></span> Yes <span class="checkbox"></span> No</td></tr>
+                    <tr><td>Brand Colors</td><td>Primary: #________ Secondary: #________</td></tr>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Section 7 -->
+        <div class="section">
+            <div class="section-header">📅 SECTION 7: TIMELINE & BUDGET</div>
+            <div class="section-content">
+                <table>
+                    <tr><td width="40%">Desired Go-Live Date</td><td><span class="input-field"></span></td></tr>
+                    <tr><td>Budget Range</td><td>
+                        <span class="checkbox"></span> &lt;$5K 
+                        <span class="checkbox"></span> $5-15K 
+                        <span class="checkbox"></span> $15-30K 
+                        <span class="checkbox"></span> $30K+
+                    </td></tr>
+                    <tr><td>Phased Rollout OK?</td><td><span class="checkbox"></span> Yes <span class="checkbox"></span> No, need all at once</td></tr>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Section 8: Sign-off -->
+        <div class="section">
+            <div class="section-header">✅ SECTION 8: SIGN-OFF</div>
+            <div class="section-content">
+                <p>By signing below, client confirms that the information provided is accurate and complete.</p>
+                
+                <div class="signature-box">
+                    <div>
+                        <div class="signature-field"></div>
+                        <div class="signature-label">Client Representative Name</div>
+                    </div>
+                    <div>
+                        <div class="signature-field"></div>
+                        <div class="signature-label">Signature</div>
+                    </div>
+                    <div>
+                        <div class="signature-field"></div>
+                        <div class="signature-label">Designation</div>
+                    </div>
+                    <div>
+                        <div class="signature-field"></div>
+                        <div class="signature-label">Date</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>SpeedScope Logistics Co. LLC</strong> | Dubai, United Arab Emirates</p>
+            <p>📧 info@speedscopelogistics.com | 📞 +971 50 123 4567 | 🌐 www.speedscopelogistics.com</p>
+            <p style="margin-top: 10px;">© 2026 SpeedScope Logistics. All Rights Reserved.</p>
+        </div>
+    </div>
+    
+    <!-- Print Button (won't show in print) -->
+    <button class="btn-print no-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+    
+</body>
+</html>
